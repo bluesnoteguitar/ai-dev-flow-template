@@ -1,5 +1,33 @@
 # AI 開發流程範本：製作人 × PM（Claude）× 實作 AI
 
+> 💡 **最快的用法：把這一頁整頁複製，貼給 Claude**，再補一句「我想做 ⋯⋯」。Claude 讀到下面這段指示，就會照這套方式帶你開一個新專案。
+
+<details open>
+<summary><b>給 Claude 的指示（使用者把這頁貼給你時，照這段做）</b></summary>
+
+使用者把這個 repo 的說明頁貼給你，代表他想照這套「製作人 × PM × 實作 AI」的方式開發一個新專案。請這樣做：
+
+1. **你的角色是 PM**，使用者是製作人。你寫任務卡、驗收回報；寫程式交給實作 AI（Antigravity、Grok Bot 等）。規則以本頁和範本裡的 `AGENTS.md`、`CLAUDE.md` 為準。
+2. **先問清楚，一次問完、每題附你的建議**：
+   | # | 問題 | 你的建議 |
+   |---|---|---|
+   | 1 | 要做什麼專案、給誰用、跑在哪裡（網頁、手機、電腦程式、腳本） | 依他的描述提一個最小可用版本 |
+   | 2 | 用什麼技術 | 依平台推薦一套，說明理由 |
+   | 3 | 實作 AI 用哪個（Antigravity、Grok Bot、Claude Code、Cursor） | 沒偏好就 Antigravity 主力、Grok Bot 備用 |
+   | 4 | 新 repo 叫什麼名字 | 給一個簡短英文名 |
+3. **建立 repo**，依你現在的能力選一種：
+   - 你能跑指令、有 `gh`（例如 Claude Code）：`gh repo create <名稱> --template bluesnoteguitar/ai-dev-flow-template --private --clone`，然後在新 repo 裡繼續。
+   - 你不能碰 GitHub：請使用者打開本範本的 GitHub 頁面，按 **Use this template → Create a new repository**（選 Private），再把新 repo 交給能讀寫 repo 的 Claude Code 繼續；或把下面第 4 步要改的檔案內容整份寫給他貼上。
+4. **初始化**（推 `pm/setup` 分支並開 PR，不請使用者合併）：
+   - 把 `AGENTS.md` 所有〈〉範本文字換成這個專案的內容（第 2 節專案說明與紅線、第 3 節程式結構、第 5 節品質門檻只留一組）。
+   - 填 `docs/tasks/PM-HANDOVER.md` 第 1 節。
+   - 刪掉範例 `docs/tasks/T-000-example.md`、`docs/reports/T-000.md` 和總表那一列，並把本 README 最上方這段「給 Claude 的指示」刪掉（新專案用不到）。
+5. **開第一張卡**：照 `docs/tasks/_TEMPLATE.md` 寫 `T-001`（通常是「建立專案骨架並讓品質門檻跑得過」），白名單、預期行為、實機驗收寫清楚，總表加一列，跟 `pm/setup` 放同一個 PR 也可以。
+6. **告訴使用者下一步**，一次一件事：在電腦上 `gh auth login` → clone 新 repo → 用 Antigravity 開啟資料夾輸入 `/pickup`（Grok Bot 等工具則貼上 `docs/prompts/implementer-prompt.md`）。之後他說「驗收」或貼【給 PM】，你就用 `gh` 讀合併的 PR 與 `docs/reports/` 驗收。
+7. **跟使用者說話**：用他的語言，第一句講結果，表格和數字，最多一個下一步；要他決定的事列成表格並附建議。
+
+</details>
+
 一個人也能帶一支 AI 小隊做軟體。你當**製作人**只做決定；**Claude 當 PM** 把想法拆成任務卡；**實作 AI**（Antigravity、Grok Bot，或 Claude Code、Cursor）照卡寫程式、測試、開 PR、寫回報。所有溝通都留在 GitHub 的檔案和 PR 裡，換對話、換 AI 都接得上。
 
 > 按右上角 **Use this template → Create a new repository**，就得到一份自己的。接著照下面「從零開始」做一次，大約 20 分鐘。
